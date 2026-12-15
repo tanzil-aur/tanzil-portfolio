@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Md. Tanzil Hossen | Aspiring Software Developer &amp; CSE Student</title>
+    <meta
+      name="description"
+      content="Portfolio of Md. Tanzil Hossen (Mehedi Hasan Tanzil), 7th semester Computer Science and Engineering student at Daffodil International University (DIU)."
+    />
+
+    <!-- Restore saved Day/Night mode before first paint -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("tanzil-night");
+          if (saved === "1") {
+            document.documentElement.classList.add("night");
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Geometric Typography: Sora + DM Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Sora:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/styles.css" />
+
+    <script src="./js/data.js" defer></script>
+    <script src="./js/fluid.js" defer></script>
+    <script src="./js/app.js" defer></script>
+  </head>
+  <body class="is-loading">
+    <!-- Top Horizontal Scroll Progress Bar -->
+    <div class="scroll-progress" aria-hidden="true">
+      <span id="scroll-progress-bar"></span>
+    </div>
+
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Preloader Curtain -->
+    <div id="preloader" class="preloader" aria-hidden="true">
+      <div class="preloader-meta">
+        <span>Md. Tanzil Hossen</span>
+        <span>DIU · CSE</span>
+      </div>
+      <div class="preloader-center">
+        <svg
+          class="preloader-mark"
+          viewBox="0 0 88 72"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect
+            x="4"
+            y="4"
+            width="80"
+            height="64"
+            rx="20"
+            stroke="currentColor"
+            stroke-opacity="0.28"
+            stroke-width="1.6"
+          />
+          <path
+            d="M17 24h26M30 24v26"
+            stroke="currentColor"
+            stroke-width="4.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M46 18v32M68 18v32M46 34h22"
+            stroke="currentColor"
+            stroke-width="4.2"
+            stroke-linecap="round"
+          />
+          <path
+            d="M16 57c12-4 20 4 30 0s18 4 26 0"
+            stroke="#C08B3F"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+        <div class="preloader-name">Tanzil Hossen</div>
+      </div>
+      <div class="preloader-meta">
+        <span>Dhaka, Bangladesh</span>
+        <span>CSE · Software Development</span>
+      </div>
+      <div class="preloader-bar"><span id="preloader-fill"></span></div>
+    </div>
+
+    <!-- Ambient Sky Horizon + Cursor-Only Liquid Canvas -->
+    <div class="hero-atmosphere" aria-hidden="true"></div>
+    <canvas id="liquid-canvas" aria-hidden="true"></canvas>
+
+    <!-- Frosted Cursor Indicator for Projects -->
+    <div id="case-cursor" class="case-cursor" aria-hidden="true">View ↗</div>
+
+    <div class="site-shell">
+      <!-- Morphing Sticky Navbar (Exact 6 Links Only) -->
+      <header id="top-nav" class="nav">
+        <div class="nav-inner">
+          <a href="#home" class="brand" aria-label="Md. Tanzil Hossen, back to top">
+            <svg
+              class="brand-mark"
+              viewBox="0 0 88 72"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <rect
+                x="4"
+                y="4"
+                width="80"
+                height="64"
+                rx="20"
+                stroke="currentColor"
+                stroke-opacity="0.32"
+                stroke-width="2.2"
+              />
+              <path
+                d="M17 24h26M30 24v26"
+                stroke="currentColor"
+                stroke-width="4.8"
+                stroke-linecap="round"
+              />
+              <path
+                d="M46 18v32M68 18v32M46 34h22"
+                stroke="currentColor"
+                stroke-width="4.8"
+                stroke-linecap="round"
+              />
+              <path
+                d="M16 57c12-4 20 4 30 0s18 4 26 0"
+                stroke="#C08B3F"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              />
+            </svg>
+            <span class="brand-name">Tanzil Hossen</span>
+          </a>
+
+          <nav class="nav-links" aria-label="Main">
+            <a class="nav-link roll is-active" href="#home">Home</a>
+            <a class="nav-link roll" href="#about">About</a>
+            <a class="nav-link roll" href="#skills">Skills</a>
+            <a class="nav-link roll" href="#projects">Projects</a>
+            <a class="nav-link roll" href="#career">Career</a>
+            <a class="nav-link roll" href="#contact">Contact</a>
+          </nav>
+
+          <div class="nav-right">
+            <span id="dhaka-clock" class="nav-clock" aria-live="off"
+              >Dhaka, BD</span
+            >
+
+            <button
+              id="theme-toggle"
+              class="theme-pill"
+              type="button"
+              aria-label="Switch day or night theme"
+            >
+              <svg
+                class="theme-sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+              </svg>
+              <svg
+                class="theme-moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+              <span id="theme-label">Night</span>
+            </button>
+
+            <button
+              id="mobile-menu-open"
+              class="mobile-menu-btn"
+              type="button"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="mobile-drawer"
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 7h16M4 12h16M4 17h16"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Mobile Navigation Drawer -->
+      <div
+        id="mobile-drawer"
+        class="mobile-drawer"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile Navigation"
+      >
+        <div class="mobile-drawer-top">
+          <span class="brand-name">Tanzil Hossen</span>
+          <button
+            id="mobile-menu-close"
+            class="mobile-menu-btn"
+            style="display: inline-flex; color: #f6f0e1"
+            type="button"
+            aria-label="Close navigation menu"
+          >
+            ✕
+          </button>
+        </div>
+
+        <nav class="mobile-drawer-links" aria-label="Mobile Sections">
+          <a class="mobile-drawer-link" href="#home">Home</a>
+          <a class="mobile-drawer-link" href="#about">About</a>
+          <a class="mobile-drawer-link" href="#skills">Skills</a>
+          <a class="mobile-drawer-link" href="#projects">Projects</a>
+          <a class="mobile-drawer-link" href="#career">Career</a>
+          <a class="mobile-drawer-link" href="#contact">Contact</a>
+        </nav>
+
+        <a
+          class="btn-cb btn-cb--light"
+          style="width: fit-content"
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=tanzil242-15-842@diu.edu.bd"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span class="btn-cb-label">Compose in Gmail</span>
+          <span class="btn-cb-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <main id="main-content">
+        <!-- 1. HOME SECTION (Portrait Here · No Social Pills Here) -->
+        <section id="home" class="hero">
+          <div class="wrap hero-grid">
+            <div>
+              <h1 class="hero-title">
+                <span class="rv-line is-in"><span>Md. Tanzil</span></span>
+                <span class="rv-line is-in accent-line"
+                  ><span>Hossen</span></span
+                >
+              </h1>
+
+              <p class="hero-role rv-up is-in">
+                Aspiring Software Developer | CSE Student
+              </p>
+
+              <p id="hero-intro" class="hero-intro rv-up is-in"></p>
+
+              <div class="hero-ctas rv-up is-in">
+                <a class="btn-cb magnetic-btn" href="#projects">
+                  <span class="btn-cb-label">See my projects</span>
+                  <span class="btn-cb-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <a class="btn-cb btn-cb--outline magnetic-btn" href="#contact">
+                  <span class="btn-cb-label">Get in touch</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="portrait-wrap">
+              <div class="portrait-card">
+                <figure class="portrait-figure rv-media is-in">
+                  <img
+                    src="./assets/portrait.jpg"
+                    alt="Portrait of Md. Tanzil Hossen in a navy pinstripe suit"
+                    width="840"
+                    height="1050"
+                  />
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. ABOUT SECTION (Deep Pine Scroll Tint) -->
+        <section id="about" class="sec" data-scroll-bg="deep">
+          <div class="wrap">
+            <div class="sec-head rv-up">
+              <div>
+                <h2 class="sec-title">About me</h2>
+              </div>
+            </div>
+
+            <div class="about-grid">
+              <div class="about-copy rv-up">
+                <div id="about-paragraphs"></div>
+                <p class="chips-label">Interests</p>
+                <ul
+                  id="about-interests"
+                  class="chips-list"
+                  aria-label="Interests"
+                ></ul>
+              </div>
+
+              <div
+                id="about-facts"
+                class="facts-grid rv-up"
+                aria-label="Academic Profile"
+              ></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SKILLS SECTION (Sage Wash + Marquee + Interactive Accordion) -->
+        <section id="skills" class="sec" data-scroll-bg="sage">
+          <div class="wrap">
+            <div class="sec-head rv-up">
+              <div>
+                <h2 class="sec-title">Technical skills</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="skills-marquee" aria-label="Skills Ticker">
+            <div id="skills-marquee-track" class="marquee-track"></div>
+          </div>
+
+          <div class="wrap">
+            <div id="skills-accordion" class="acc-list rv-up"></div>
+          </div>
+        </section>
+
+        <!-- 4. PROJECTS SECTION (Hue-Shifting Editorial Grid + 3D Tilt) -->
+        <section id="projects" class="sec">
+          <div class="wrap">
+            <div class="sec-head rv-up">
+              <div>
+                <h2 class="sec-title">Projects</h2>
+              </div>
+            </div>
+
+            <div
+              class="filter-bar rv-up"
+              role="tablist"
+              aria-label="Filter projects"
+            >
+              <button
+                class="filter-pill is-active"
+                type="button"
+                data-filter="all"
+                role="tab"
+                aria-selected="true"
+              >
+                All (5)
+              </button>
+              <button
+                class="filter-pill"
+                type="button"
+                data-filter="software"
+                role="tab"
+                aria-selected="false"
+              >
+                Software Development
+              </button>
+              <button
+                class="filter-pill"
+                type="button"
+                data-filter="systems"
+                role="tab"
+                aria-selected="false"
+              >
+                Compilers &amp; Networks
+              </button>
+              <button
+                class="filter-pill"
+                type="button"
+                data-filter="database"
+                role="tab"
+                aria-selected="false"
+              >
+                Databases
+              </button>
+            </div>
+
+            <div id="projects-grid" class="projects-grid"></div>
+          </div>
+        </section>
+
+        <!-- 5. CAREER SECTION (Vertical Timeline + Hollow-to-Filled Numerals) -->
+        <section id="career" class="sec">
+          <div class="wrap">
+            <div class="sec-head rv-up">
+              <div>
+                <h2 class="sec-title">Career Roadmap</h2>
+              </div>
+            </div>
+
+            <div id="career-steps" class="career-steps"></div>
+          </div>
+        </section>
+
+        <!-- 6. CONTACT SECTION (Misty Forest Vista + Social Pills) -->
+        <section id="contact" class="contact-sec">
+          <div class="wrap">
+            <div class="contact-vista rv-up">
+              <div class="vista-bg" aria-hidden="true">
+                <img src="./assets/contact-forest.jpg" alt="" loading="lazy" />
+              </div>
+
+              <div class="contact-content">
+                <div class="contact-top">
+                  <span class="contact-top-kicker">Contact me</span>
+                  <h2 class="contact-title">Let’s build something great.</h2>
+                  <p class="contact-lead">
+                    I am always happy to learn new technologies, collaborate on
+                    projects and talk about opportunities in software
+                    development.
+                  </p>
+
+                  <!-- Social Pills -->
+                  <div class="social-pills-row" aria-label="Social Links">
+                    <a
+                      class="social-pill"
+                      href="https://www.linkedin.com/in/tanzil-hossen-920804389/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                        ></path>
+                        <rect width="4" height="12" x="2" y="9"></rect>
+                        <circle cx="4" cy="4" r="2"></circle>
+                      </svg>
+                      <span>LinkedIn</span>
+                    </a>
+
+                    <a
+                      class="social-pill"
+                      href="https://github.com/tanzil-aur"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"
+                        ></path>
+                        <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                      </svg>
+                      <span>GitHub</span>
+                    </a>
+
+                    <a
+                      class="social-pill"
+                      href="https://www.facebook.com/tanzil.h.mehedi"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path
+                          d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                        ></path>
+                      </svg>
+                      <span>Facebook</span>
+                    </a>
+
+                    <a
+                      class="social-pill"
+                      href="https://mail.google.com/mail/?view=cm&fs=1&to=tanzil242-15-842@diu.edu.bd"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path
+                          d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"
+                        ></path>
+                      </svg>
+                      <span>Gmail</span>
+                    </a>
+                  </div>
+                </div>
+
+                <div class="contact-lower">
+                  <div class="vista-monogram-wrap">
+                    <svg
+                      class="vista-monogram"
+                      viewBox="0 0 120 100"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        x="4"
+                        y="4"
+                        width="112"
+                        height="92"
+                        rx="26"
+                        fill="rgba(246, 240, 225, 0.05)"
+                        stroke="currentColor"
+                        stroke-opacity="0.28"
+                        stroke-width="1.5"
+                      />
+                      <rect
+                        x="11"
+                        y="11"
+                        width="98"
+                        height="78"
+                        rx="20"
+                        stroke="currentColor"
+                        stroke-opacity="0.12"
+                        stroke-dasharray="4 4"
+                      />
+                      <path
+                        d="M24 31h34M41 31v35"
+                        stroke="currentColor"
+                        stroke-width="5.2"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M64 25v41M92 25v41M64 45.5h28"
+                        stroke="currentColor"
+                        stroke-width="5.2"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M24 78c14-5 24 5 36 0s22 5 36 0"
+                        stroke="#C08B3F"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                      />
+                      <circle cx="96" cy="25" r="2.8" fill="#C08B3F" />
+                    </svg>
+                  </div>
+
+                  <div>
+                    <h3 class="vista-col-title">Navigation</h3>
+                    <div class="vista-links">
+                      <a href="#home">Home</a>
+                      <a href="#about">About</a>
+                      <a href="#skills">Skills</a>
+                      <a href="#projects">Projects</a>
+                      <a href="#career">Career</a>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h3 class="vista-col-title">Direct Channels</h3>
+                    <div class="vista-links">
+                      <a
+                        href="https://mail.google.com/mail/?view=cm&fs=1&to=tanzil242-15-842@diu.edu.bd"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Gmail</a
+                      >
+                      <a
+                        href="https://www.linkedin.com/in/tanzil-hossen-920804389/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >LinkedIn</a
+                      >
+                      <a
+                        href="https://github.com/tanzil-aur"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >GitHub</a
+                      >
+                      <a
+                        href="https://www.facebook.com/tanzil.h.mehedi"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        >Facebook</a
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <footer class="vista-bottom">
+                  <span id="footer-clock">Dhaka, BD</span>
+                  <span>&copy; 2026 Md. Tanzil Hossen</span>
+                </footer>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Case Study Quick-View Modal -->
+    <div
+      id="project-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      hidden
+    >
+      <div class="modal-dialog">
+        <div class="modal-head">
+          <div>
+            <span id="modal-category" class="proj-cat"></span>
+            <h3 id="modal-title" class="modal-title"></h3>
+            <p id="modal-subtitle" class="proj-desc" style="margin-bottom: 0"></p>
+          </div>
+          <button
+            id="modal-close-btn"
+            class="modal-close"
+            type="button"
+            aria-label="Close project details"
+          >
+            ✕
+          </button>
+        </div>
+
+        <p id="modal-summary" class="proj-desc"></p>
+        <div id="modal-tags" class="tag-row"></div>
+        <ul id="modal-highlights" class="modal-highlights"></ul>
+
+        <div class="modal-foot">
+          <a
+            id="modal-github-link"
+            class="btn-cb"
+            href="https://github.com/tanzil-aur"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span class="btn-cb-label">View on GitHub</span>
+            <span class="btn-cb-arrow" aria-hidden="true">↗</span>
+          </a>
+          <button
+            id="modal-dismiss-btn"
+            class="btn-cb btn-cb--outline"
+            type="button"
+          >
+            <span class="btn-cb-label">Close</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
